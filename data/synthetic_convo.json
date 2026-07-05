@@ -1,0 +1,166 @@
+[
+  {
+    "uuid": "conv-001",
+    "name": "Prepping for RBC Summer Analyst interview",
+    "created_at": "2026-05-02T10:15:00Z",
+    "updated_at": "2026-05-02T11:40:00Z",
+    "chat_messages": [
+      {
+        "uuid": "msg-001-1",
+        "sender": "human",
+        "text": "I have a first-round interview for the RBC Summer Analyst program next week. Can you help me prep for behavioral questions?",
+        "created_at": "2026-05-02T10:15:00Z"
+      },
+      {
+        "uuid": "msg-001-2",
+        "sender": "assistant",
+        "text": "Sure. Let's start with your story for 'why RBC' and 'why this role', then move into STAR-format answers for teamwork and conflict questions.",
+        "created_at": "2026-05-02T10:16:00Z"
+      },
+      {
+        "uuid": "msg-001-3",
+        "sender": "human",
+        "text": "My biggest project is ARCA, a regulatory circular analyzer I built for a Canara Bank hackathon. I want to use that as my main story.",
+        "created_at": "2026-05-02T10:20:00Z"
+      },
+      {
+        "uuid": "msg-001-4",
+        "sender": "assistant",
+        "text": "That works well since it shows financial-domain relevance directly. Let's frame it around the cross-page obligation linking problem you solved.",
+        "created_at": "2026-05-02T10:22:00Z"
+      }
+    ]
+  },
+  {
+    "uuid": "conv-002",
+    "name": "RBC interview follow-up questions",
+    "created_at": "2026-05-06T09:00:00Z",
+    "updated_at": "2026-05-06T09:45:00Z",
+    "chat_messages": [
+      {
+        "uuid": "msg-002-1",
+        "sender": "human",
+        "text": "Had the RBC interview. They asked a lot about risk management scenarios. Should I still be prepping for the second round?",
+        "created_at": "2026-05-06T09:00:00Z"
+      },
+      {
+        "uuid": "msg-002-2",
+        "sender": "assistant",
+        "text": "Yes, assume a second round is likely. Let's prepare a case-style risk scenario using your ARCA project as the analytical example.",
+        "created_at": "2026-05-06T09:05:00Z"
+      }
+    ]
+  },
+  {
+    "uuid": "conv-003",
+    "name": "RBC rejection - what now",
+    "created_at": "2026-05-20T14:00:00Z",
+    "updated_at": "2026-05-20T14:30:00Z",
+    "chat_messages": [
+      {
+        "uuid": "msg-003-1",
+        "sender": "human",
+        "text": "Got rejected from RBC after the second round. Kind of bummed. I think I want to focus on Goldman Sachs' summer program instead now, applications just opened.",
+        "created_at": "2026-05-20T14:00:00Z"
+      },
+      {
+        "uuid": "msg-003-2",
+        "sender": "assistant",
+        "text": "Sorry to hear that. Goldman's process is different but let's redirect your prep there. First let's rework your ARCA story for a more general finance-tech pitch instead of an RBC-specific one.",
+        "created_at": "2026-05-20T14:05:00Z"
+      },
+      {
+        "uuid": "msg-003-3",
+        "sender": "human",
+        "text": "Yeah, RBC prep is basically dead now, don't need that thread anymore.",
+        "created_at": "2026-05-20T14:10:00Z"
+      }
+    ]
+  },
+  {
+    "uuid": "conv-004",
+    "name": "Goldman Sachs summer analyst prep",
+    "created_at": "2026-05-22T11:00:00Z",
+    "updated_at": "2026-05-22T12:00:00Z",
+    "chat_messages": [
+      {
+        "uuid": "msg-004-1",
+        "sender": "human",
+        "text": "Starting Goldman Sachs summer analyst applications. Let's build a prep plan focused on their technical + fit interview mix.",
+        "created_at": "2026-05-22T11:00:00Z"
+      },
+      {
+        "uuid": "msg-004-2",
+        "sender": "assistant",
+        "text": "Let's start with market awareness questions and your ARCA story reframed around scalable document intelligence rather than a single bank's use case.",
+        "created_at": "2026-05-22T11:10:00Z"
+      }
+    ]
+  },
+  {
+    "uuid": "conv-005",
+    "name": "Ideating Forge3 for USAII hackathon",
+    "created_at": "2026-04-10T16:00:00Z",
+    "updated_at": "2026-04-10T17:30:00Z",
+    "chat_messages": [
+      {
+        "uuid": "msg-005-1",
+        "sender": "human",
+        "text": "Want to build an idea stress-testing tool that models startup assumptions as a dependency graph, with adversarial personas challenging weak assumptions.",
+        "created_at": "2026-04-10T16:00:00Z"
+      },
+      {
+        "uuid": "msg-005-2",
+        "sender": "assistant",
+        "text": "Great concept. Let's design the lock mechanic: if a user can't defend an assumption in 3 exchanges, that branch of the roadmap locks.",
+        "created_at": "2026-04-10T16:10:00Z"
+      }
+    ]
+  },
+  {
+    "uuid": "conv-006",
+    "name": "Forge3 submitted, finalist result",
+    "created_at": "2026-04-25T20:00:00Z",
+    "updated_at": "2026-04-25T20:20:00Z",
+    "chat_messages": [
+      {
+        "uuid": "msg-006-1",
+        "sender": "human",
+        "text": "Forge3 got Finalist at USAII! The 3D graph visualization with react-force-graph-3d really landed with the judges.",
+        "created_at": "2026-04-25T20:00:00Z"
+      },
+      {
+        "uuid": "msg-006-2",
+        "sender": "assistant",
+        "text": "That's a strong result. Worth keeping the dependency-DAG + adversarial-persona pattern in mind for future hackathons since it clearly resonates with judges.",
+        "created_at": "2026-04-25T20:05:00Z"
+      }
+    ]
+  },
+  {
+    "uuid": "conv-007",
+    "name": "SimPanel ideation - deprioritized",
+    "created_at": "2026-06-01T08:00:00Z",
+    "updated_at": "2026-06-01T08:40:00Z",
+    "chat_messages": [
+      {
+        "uuid": "msg-007-1",
+        "sender": "human",
+        "text": "Thinking about SimPanel, an AI-generated synthetic persona reactions tool for panelists and judges, with a brutalist editorial UI.",
+        "created_at": "2026-06-01T08:00:00Z"
+      },
+      {
+        "uuid": "msg-007-2",
+        "sender": "assistant",
+        "text": "Interesting but feels closer to a gimmick than a defensible technical build. Might be worth deprioritizing unless a hackathon specifically rewards presentation-layer creativity.",
+        "created_at": "2026-06-01T08:15:00Z"
+      },
+      {
+        "uuid": "msg-007-3",
+        "sender": "human",
+        "text": "Yeah agreed, deprioritizing SimPanel for now.",
+        "created_at": "2026-06-01T08:20:00Z"
+      }
+    ]
+  }
+]

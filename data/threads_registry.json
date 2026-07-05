@@ -1,0 +1,136 @@
+{
+  "threads": {
+    "conv-001": {
+      "thread_id": "conv-001",
+      "title": "Prepping for RBC Summer Analyst interview",
+      "created_at": "2026-05-02T10:15:00Z",
+      "summary": "The user is preparing for a first-round interview for the RBC Summer Analyst program and is working on framing their experience with the ARCA project to answer behavioral questions.",
+      "topic": "RBC recruitment",
+      "status": "forgotten",
+      "data_id": "7e047a44-e8b5-50c9-bb38-b06ba05c92dd",
+      "cached_text": "Conversation: Prepping for RBC Summer Analyst interview\nStarted: 2026-05-02T10:15:00Z\n\nUser: I have a first-round interview for the RBC Summer Analyst program next week. Can you help me prep for behavioral questions?\nAssistant: Sure. Let's start with your story for 'why RBC' and 'why this role', then move into STAR-format answers for teamwork and conflict questions.\nUser: My biggest project is ARCA, a regulatory circular analyzer I built for a Canara Bank hackathon. I want to use that as my main story.\nAssistant: That works well since it shows financial-domain relevance directly. Let's frame it around the cross-page obligation linking problem you solved."
+    },
+    "conv-002": {
+      "thread_id": "conv-002",
+      "title": "RBC interview follow-up questions",
+      "created_at": "2026-05-06T09:00:00Z",
+      "summary": "The user had an RBC interview and is preparing for a potential second round, focusing on case-style risk scenarios using the ARCA project as an example.",
+      "topic": "RBC recruitment",
+      "status": "forgotten",
+      "data_id": "7e047a44-e8b5-50c9-bb38-b06ba05c92dd",
+      "cached_text": "Conversation: RBC interview follow-up questions\nStarted: 2026-05-06T09:00:00Z\n\nUser: Had the RBC interview. They asked a lot about risk management scenarios. Should I still be prepping for the second round?\nAssistant: Yes, assume a second round is likely. Let's prepare a case-style risk scenario using your ARCA project as the analytical example."
+    },
+    "conv-003": {
+      "thread_id": "conv-003",
+      "title": "RBC rejection - what now",
+      "created_at": "2026-05-20T14:00:00Z",
+      "summary": "The user was rejected from RBC after the second round and has decided to focus on Goldman Sachs' summer program instead, reworking their prep materials for a more general finance-tech pitch.",
+      "topic": "RBC recruitment",
+      "status": "superseded",
+      "data_id": "7e047a44-e8b5-50c9-bb38-b06ba05c92dd",
+      "cached_text": "Conversation: RBC rejection - what now\nStarted: 2026-05-20T14:00:00Z\n\nUser: Got rejected from RBC after the second round. Kind of bummed. I think I want to focus on Goldman Sachs' summer program instead now, applications just opened.\nAssistant: Sorry to hear that. Goldman's process is different but let's redirect your prep there. First let's rework your ARCA story for a more general finance-tech pitch instead of an RBC-specific one.\nUser: Yeah, RBC prep is basically dead now, don't need that thread anymore."
+    },
+    "conv-004": {
+      "thread_id": "conv-004",
+      "title": "Goldman Sachs summer analyst prep",
+      "created_at": "2026-05-22T11:00:00Z",
+      "summary": "The conversation is about preparing for Goldman Sachs summer analyst applications, focusing on technical and fit interviews, and starting with market awareness questions and reframing the ARCA story around scalable document intelligence.",
+      "topic": "Goldman Sachs summer analyst prep",
+      "status": "active",
+      "data_id": "8a58c73f-065d-558f-bf39-ba9d75d6475a",
+      "cached_text": "Conversation: Goldman Sachs summer analyst prep\nStarted: 2026-05-22T11:00:00Z\n\nUser: Starting Goldman Sachs summer analyst applications. Let's build a prep plan focused on their technical + fit interview mix.\nAssistant: Let's start with market awareness questions and your ARCA story reframed around scalable document intelligence rather than a single bank's use case."
+    },
+    "conv-005": {
+      "thread_id": "conv-005",
+      "title": "Ideating Forge3 for USAII hackathon",
+      "created_at": "2026-04-10T16:00:00Z",
+      "summary": "The conversation is about building an idea stress-testing tool for the Forge3 hackathon, with a dependency graph and adversarial personas to challenge weak assumptions, and a lock mechanic to defend assumptions.",
+      "topic": "Forge3 hackathon",
+      "status": "active",
+      "data_id": "8a58c73f-065d-558f-bf39-ba9d75d6475a",
+      "cached_text": "Conversation: Ideating Forge3 for USAII hackathon\nStarted: 2026-04-10T16:00:00Z\n\nUser: Want to build an idea stress-testing tool that models startup assumptions as a dependency graph, with adversarial personas challenging weak assumptions.\nAssistant: Great concept. Let's design the lock mechanic: if a user can't defend an assumption in 3 exchanges, that branch of the roadmap locks."
+    },
+    "conv-006": {
+      "thread_id": "conv-006",
+      "title": "Forge3 submitted, finalist result",
+      "created_at": "2026-04-25T20:00:00Z",
+      "summary": "Forge3 was selected as a finalist at USAII, with the 3D graph visualization impressing the judges, and the dependency-DAG + adversarial-persona pattern is noted for future hackathons",
+      "topic": "Forge3 hackathon",
+      "status": "active",
+      "data_id": "8a58c73f-065d-558f-bf39-ba9d75d6475a",
+      "cached_text": "Conversation: Forge3 submitted, finalist result\nStarted: 2026-04-25T20:00:00Z\n\nUser: Forge3 got Finalist at USAII! The 3D graph visualization with react-force-graph-3d really landed with the judges.\nAssistant: That's a strong result. Worth keeping the dependency-DAG + adversarial-persona pattern in mind for future hackathons since it clearly resonates with judges."
+    },
+    "conv-007": {
+      "thread_id": "conv-007",
+      "title": "SimPanel ideation - deprioritized",
+      "created_at": "2026-06-01T08:00:00Z",
+      "summary": "The conversation was about the idea of SimPanel, an AI-generated synthetic persona reactions tool, and it was decided to deprioritize it due to it feeling like a gimmick rather than a substantial technical build.",
+      "topic": "SimPanel",
+      "status": "superseded",
+      "data_id": "8a58c73f-065d-558f-bf39-ba9d75d6475a",
+      "cached_text": "Conversation: SimPanel ideation - deprioritized\nStarted: 2026-06-01T08:00:00Z\n\nUser: Thinking about SimPanel, an AI-generated synthetic persona reactions tool for panelists and judges, with a brutalist editorial UI.\nAssistant: Interesting but feels closer to a gimmick than a defensible technical build. Might be worth deprioritizing unless a hackathon specifically rewards presentation-layer creativity.\nUser: Yeah agreed, deprioritizing SimPanel for now."
+    }
+  },
+  "audit_log": [
+    {
+      "thread_id": "conv-001",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T13:04:56.087417Z"
+    },
+    {
+      "thread_id": "conv-002",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T13:05:08.260335Z"
+    },
+    {
+      "thread_id": "conv-003",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T13:05:22.029659Z"
+    },
+    {
+      "thread_id": "conv-001",
+      "action": "auto_forgotten",
+      "reason": "superseded by conv-003 ('RBC rejection - what now')",
+      "timestamp": "2026-07-05T13:05:25.038743Z"
+    },
+    {
+      "thread_id": "conv-002",
+      "action": "auto_forgotten",
+      "reason": "superseded by conv-003 ('RBC rejection - what now')",
+      "timestamp": "2026-07-05T13:05:25.579491Z"
+    },
+    {
+      "thread_id": "conv-003",
+      "action": "memified",
+      "reason": "reinforced remaining graph after auto-forget triggered by this thread",
+      "timestamp": "2026-07-05T13:05:27.205484Z"
+    },
+    {
+      "thread_id": "conv-004",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T13:05:37.143668Z"
+    },
+    {
+      "thread_id": "conv-005",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T13:05:44.254753Z"
+    },
+    {
+      "thread_id": "conv-006",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T13:05:51.612512Z"
+    },
+    {
+      "thread_id": "conv-007",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T13:05:58.043630Z"
+    }
+  ]
+}
