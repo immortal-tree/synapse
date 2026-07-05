@@ -5,7 +5,11 @@ import { useSpaceStore } from "@/lib/store";
 import * as api from "@/lib/api";
 import type { ThreadDetail } from "@/lib/types";
 
-export default function ThreadPanel() {
+interface ThreadPanelProps {
+  onRefresh?: () => void;
+}
+
+export default function ThreadPanel({ onRefresh }: ThreadPanelProps) {
   const selectedId = useSpaceStore((s) => s.selectedId);
   const setSelected = useSpaceStore((s) => s.setSelected);
   const [thread, setThread] = useState<ThreadDetail | null>(null);
@@ -41,7 +45,7 @@ export default function ThreadPanel() {
   if (!selectedId) return null;
 
   return (
-    <aside className="pointer-events-auto flex h-full w-full max-w-sm flex-col overflow-hidden border-l border-strata-line bg-strata-surface/95 backdrop-blur">
+    <aside className="pointer-events-auto flex flex-col overflow-hidden glass-panel w-[340px] h-[calc(100%-110px)] absolute right-4 top-[85px] z-30 animate-float-in border-[#bfe9ff]/15 focus-within:border-[#bfe9ff]/30 shadow-2xl">
       <div className="flex items-center justify-between border-b border-strata-line px-4 py-3">
         <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-strata-text-dim">
           Thread
@@ -82,7 +86,9 @@ export default function ThreadPanel() {
               <dt>Messages</dt>
               <dd className="text-strata-text">{thread.messageCount}</dd>
               <dt>Recall weight</dt>
-              <dd className="text-strata-text">{thread.weight.toFixed(2)}</dd>
+              <dd className="text-strata-text">
+                {thread.weight !== undefined ? thread.weight.toFixed(2) : "1.00"}
+              </dd>
               <dt>Created</dt>
               <dd className="text-strata-text">
                 {new Date(thread.createdAt).toLocaleDateString()}
@@ -106,21 +112,23 @@ export default function ThreadPanel() {
       <div className="flex gap-2 border-t border-strata-line p-3">
         <button
           onClick={async () => {
-            const res = await api.memify(selectedId);
-            setActionMsg(`Weight boosted to ${res.newWeight.toFixed(2)}`);
+            await api.memify(selectedId);
+            setActionMsg(`Memory reinforced.`);
             const refreshed = await api.getThread(selectedId);
             setThread(refreshed);
+            if (onRefresh) onRefresh();
           }}
-          className="flex-1 rounded-lg border border-strata-line px-3 py-2 font-mono text-[11px] uppercase tracking-wide text-strata-text hover:border-strata-glow hover:text-strata-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-strata-ember"
+          className="flex-1 rounded-lg border border-strata-line px-3 py-2 font-mono text-[11px] uppercase tracking-wide text-strata-text hover:border-strata-glow hover:text-strata-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-strata-ember cursor-pointer"
         >
           Memify
         </button>
         <button
           onClick={async () => {
-            const res = await api.forget(selectedId);
-            setActionMsg(`Removed · ${res.edgesRemoved} edge(s) pruned (demo only, not persisted)`);
+            await api.forget(selectedId);
+            setActionMsg(`Removed thread from memory graph.`);
+            if (onRefresh) onRefresh();
           }}
-          className="flex-1 rounded-lg border border-strata-line px-3 py-2 font-mono text-[11px] uppercase tracking-wide text-strata-text hover:border-strata-ember hover:text-strata-ember focus-visible:outline focus-visible:outline-2 focus-visible:outline-strata-ember"
+          className="flex-1 rounded-lg border border-strata-line px-3 py-2 font-mono text-[11px] uppercase tracking-wide text-strata-text hover:border-strata-ember hover:text-strata-ember focus-visible:outline focus-visible:outline-2 focus-visible:outline-strata-ember cursor-pointer"
         >
           Forget
         </button>

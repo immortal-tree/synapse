@@ -1,155 +1,287 @@
-import {
-  CLUSTERS,
-  THREADS,
-  GRAPH_NODES,
-  GRAPH_EDGES,
-  getThreadDetail,
-} from "./mock-data";
 import type {
   GraphResponse,
-  QueryResult,
   ThreadDetail,
   IngestStatus,
   MemifyResult,
   ForgetResult,
+  AuditLogEntry,
+  ThreadRecord,
+  ClusterMeta,
+  GraphNode,
+  GraphEdge,
 } from "./types";
 
-/**
- * BACKEND INTEGRATION POINT
- * -------------------------
- * Everything in this file is a drop-in replacement target. Each function's
- * name and return type matches an endpoint from the backend spec. Nothing
- * outside lib/api.ts should know or care whether the data is mocked.
- *
- * To wire up the real backend later:
- *   1. Set NEXT_PUBLIC_API_BASE_URL in .env.local
- *   2. Replace the body of each function below with a `fetch(...)` call
- *      against `${BASE_URL}<path>` shown in each comment
- *   3. Leave every call site untouched
- */
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
-const MOCK_LATENCY_MS = 260;
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api";
 
-function delay<T>(value: T, ms = MOCK_LATENCY_MS): Promise<T> {
-  return new Promise((resolve) => setTimeout(() => resolve(value), ms));
+// Deterministic PRNG so node layout is stable across server/client renders
+function hashToUnit(str: string, salt: number): number {
+  let h = salt;
+  for (let i = 0; i < str.length; i++) h = (Math.imul(h ^ str.charCodeAt(i), 2654435761) >>> 0);
+  return (h >>> 0) / 4294967295;
+}
+
+// Client-side helper to reconstruct chat messages from flattened text
+function parseCachedText(cachedText?: string): { role: "user" | "assistant"; content: string }[] {
+  if (!cachedText) return [];
+  const lines = cachedText.split("\n");
+  const messages: { role: "user" | "assistant"; content: string }[] = [];
+  
+  let currentRole: "user" | "assistant" | null = null;
+  let currentContent: string[] = [];
+
+  for (const line of lines) {
+    if (line.startsWith("User: ")) {
+      if (currentRole && currentContent.length > 0) {
+        messages.push({ role: currentRole, content: currentContent.join("\n").trim() });
+      }
+      currentRole = "user";
+      currentContent = [line.slice(6)];
+    } else if (line.startsWith("Assistant: ")) {
+      if (currentRole && currentContent.length > 0) {
+        messages.push({ role: currentRole, content: currentContent.join("\n").trim() });
+      }
+      currentRole = "assistant";
+      currentContent = [line.slice(11)];
+    } else if (currentRole !== null) {
+      currentContent.push(line);
+    }
+  }
+  if (currentRole && currentContent.length > 0) {
+    messages.push({ role: currentRole, content: currentContent.join("\n").trim() });
+  }
+  return messages;
+}
+
+const TOPIC_COLORS = [
+  "#4DD8FF",
+  "#B48CFF",
+  "#8CFFB4",
+  "#FFC24D",
+  "#FF6B9D",
+  "#FF7A59",
+  "#A5F3FC",
+  "#F472B6",
+  "#FB7185",
+  "#38BDF8"
+];
+
+interface RawBackendNode {
+  id: string;
+  label?: string;
+  topic?: string;
+  status?: "active" | "forgotten" | "superseded";
+  summary?: string;
+  created_at?: string;
+  dimmed?: boolean;
+}
+
+interface RawBackendEdge {
+  source: string;
+  target: string;
+  relation?: string;
+  topic?: string;
 }
 
 // GET /graph
 export async function getGraph(): Promise<GraphResponse> {
-  if (BASE_URL) {
-    // return fetch(`${BASE_URL}/graph`).then((r) => r.json());
+  const res = await fetch(`${BASE_URL}/graph`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch graph data: ${res.statusText}`);
   }
-  return delay({ nodes: GRAPH_NODES, edges: GRAPH_EDGES, clusters: CLUSTERS });
+  const data = await res.json();
+  const rawNodes = (data.nodes || []) as RawBackendNode[];
+  const rawEdges = (data.edges || []) as RawBackendEdge[];
+
+  // Group by topic to extract unique topics for clusters
+  const uniqueTopics = Array.from(new Set(rawNodes.map((n) => n.topic || "General")));
+  const clusters: ClusterMeta[] = uniqueTopics.map((topic, index) => {
+    const color = TOPIC_COLORS[index % TOPIC_COLORS.length];
+    return {
+      id: topic,
+      label: topic,
+      color,
+      description: `Threads related to ${topic}`,
+    };
+  });
+
+  const clusterCenters: Record<string, [number, number, number]> = {};
+  uniqueTopics.forEach((topic, i) => {
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const y = uniqueTopics.length > 1 ? 1 - (i / (uniqueTopics.length - 1)) * 2 : 0;
+    const radiusAtY = Math.sqrt(1 - y * y);
+    const theta = golden * i;
+    const R = 13;
+    clusterCenters[topic] = [
+      Math.cos(theta) * radiusAtY * R,
+      y * R * 0.7,
+      Math.sin(theta) * radiusAtY * R,
+    ];
+  });
+
+  const nodes: GraphNode[] = rawNodes.map((n) => {
+    const topic = n.topic || "General";
+    const center = clusterCenters[topic] || [0, 0, 0];
+    const seed1 = hashToUnit(n.id, 1);
+    const seed2 = hashToUnit(n.id, 2);
+    const seed3 = hashToUnit(n.id, 3);
+    const jitter = (s: number) => (s - 0.5) * 6.5;
+
+    return {
+      id: n.id,
+      label: n.label,
+      topic,
+      status: n.status || "active",
+      summary: n.summary || "",
+      created_at: n.created_at || "",
+      dimmed: n.dimmed ?? false,
+      position: [
+        center[0] + jitter(seed1),
+        center[1] + jitter(seed2),
+        center[2] + jitter(seed3),
+      ] as [number, number, number],
+      clusterId: topic,
+    };
+  });
+
+  const edges: GraphEdge[] = rawEdges.map((e) => ({
+    source: e.source,
+    target: e.target,
+    strength: e.relation === "same_topic" ? 0.75 : 0.45,
+    relation: e.relation,
+    topic: e.topic,
+  }));
+
+  return { nodes, edges, clusters };
 }
 
-// POST /query  (recall(): hybrid retrieval + graph neighbors)
-export async function query(searchText: string): Promise<QueryResult[]> {
-  if (BASE_URL) {
-    // return fetch(`${BASE_URL}/query`, {
-    //   method: "POST",
-    //   body: JSON.stringify({ q: searchText }),
-    // }).then((r) => r.json());
+// POST /query
+export async function query(searchText: string, topK = 10): Promise<{ query: string; results: unknown }> {
+  const res = await fetch(`${BASE_URL}/query`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: searchText, top_k: topK }),
+  });
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || `Failed to query memory: ${res.statusText}`);
   }
-  const q = searchText.trim().toLowerCase();
-  if (!q) return delay([]);
+  return res.json();
+}
 
-  const edgesByNode = new Map<string, string[]>();
-  for (const e of GRAPH_EDGES) {
-    edgesByNode.set(e.source, [...(edgesByNode.get(e.source) ?? []), e.target]);
-    edgesByNode.set(e.target, [...(edgesByNode.get(e.target) ?? []), e.source]);
+// POST /search
+export async function searchChunks(queryStr: string, topK = 10): Promise<{ query: string; results: unknown }> {
+  const res = await fetch(`${BASE_URL}/search`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: queryStr, top_k: topK }),
+  });
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || `Failed to search chunks: ${res.statusText}`);
   }
-
-  const results = THREADS.map((thread) => {
-    const haystack = `${thread.title} ${thread.summary} ${thread.tags.join(" ")}`.toLowerCase();
-    let score = 0;
-    if (haystack.includes(q)) score += 1;
-    q.split(/\s+/).forEach((token) => {
-      if (token.length > 2 && haystack.includes(token)) score += 0.3;
-    });
-    return { thread, score, neighborIds: edgesByNode.get(thread.id) ?? [] };
-  })
-    .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 12);
-
-  return delay(results);
+  return res.json();
 }
 
 // GET /threads/{thread_id}
 export async function getThread(threadId: string): Promise<ThreadDetail | null> {
-  if (BASE_URL) {
-    // return fetch(`${BASE_URL}/threads/${threadId}`).then((r) => r.json());
-  }
-  return delay(getThreadDetail(threadId));
+  const res = await fetch(`${BASE_URL}/threads/${threadId}`);
+  if (!res.ok) return null;
+  const data = await res.json();
+  const messages = parseCachedText(data.cached_text);
+  return {
+    id: data.thread_id,
+    title: data.title,
+    summary: data.summary || "",
+    tags: data.topic ? [data.topic] : [],
+    clusterId: data.topic || "General",
+    source: "claude",
+    messageCount: messages.length,
+    createdAt: data.created_at || new Date().toISOString(),
+    weight: 1.0,
+    messages,
+  };
 }
 
-// POST /memory/memify  (reweight on overlap)
+// POST /memory/memify
 export async function memify(threadId: string): Promise<MemifyResult> {
-  if (BASE_URL) {
-    // return fetch(`${BASE_URL}/memory/memify`, {
-    //   method: "POST",
-    //   body: JSON.stringify({ threadId }),
-    // }).then((r) => r.json());
+  const res = await fetch(`${BASE_URL}/memory/memify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ node_name: [threadId] }),
+  });
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || `Failed to memify: ${res.statusText}`);
   }
-  const thread = THREADS.find((t) => t.id === threadId);
-  const newWeight = Math.min(1, (thread?.weight ?? 0.5) + 0.1);
-  if (thread) thread.weight = newWeight;
-  return delay({ threadId, newWeight });
+  return { threadId, newWeight: 1.0 };
 }
 
-// POST /memory/forget  (prune a thread, return confirmation)
+// POST /memory/forget
 export async function forget(threadId: string): Promise<ForgetResult> {
-  if (BASE_URL) {
-    // return fetch(`${BASE_URL}/memory/forget`, {
-    //   method: "POST",
-    //   body: JSON.stringify({ threadId }),
-    // }).then((r) => r.json());
+  const res = await fetch(`${BASE_URL}/memory/forget`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ thread_id: threadId }),
+  });
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || `Failed to forget: ${res.statusText}`);
   }
-  const edgesRemoved = GRAPH_EDGES.filter(
-    (e) => e.source === threadId || e.target === threadId
-  ).length;
-  return delay({ threadId, removed: true, edgesRemoved });
+  return { threadId, removed: true, edgesRemoved: 0 };
 }
 
-// POST /ingest/upload -> POST /ingest/process -> GET /ingest/status (polled)
-// Modeled here as one async generator-ish helper: onProgress fires as the
-// mock pipeline "moves" through parsing -> summarizing -> tagging -> done.
-export async function runIngestPipeline(
-  file: File,
-  onProgress: (status: IngestStatus) => void
-): Promise<IngestStatus> {
-  if (BASE_URL) {
-    // const form = new FormData();
-    // form.append("file", file);
-    // const { jobId } = await fetch(`${BASE_URL}/ingest/upload`, {
-    //   method: "POST",
-    //   body: form,
-    // }).then((r) => r.json());
-    // await fetch(`${BASE_URL}/ingest/process`, {
-    //   method: "POST",
-    //   body: JSON.stringify({ jobId }),
-    // });
-    // let status: IngestStatus;
-    // do {
-    //   status = await fetch(`${BASE_URL}/ingest/status?jobId=${jobId}`).then((r) => r.json());
-    //   onProgress(status);
-    //   await new Promise((r) => setTimeout(r, 800));
-    // } while (status.state !== "done" && status.state !== "error");
-    // return status;
+// POST /memory/restore/{thread_id}
+export async function restoreThread(threadId: string): Promise<unknown> {
+  const res = await fetch(`${BASE_URL}/memory/restore/${threadId}`, {
+    method: "POST",
+  });
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || `Failed to restore thread: ${res.statusText}`);
   }
+  return res.json();
+}
 
-  const jobId = `job_${Math.random().toString(36).slice(2, 9)}`;
-  const stages: IngestStatus["state"][] = ["queued", "parsing", "summarizing", "tagging", "done"];
-  let status: IngestStatus = { jobId, state: "queued", progress: 0 };
-  for (let i = 0; i < stages.length; i++) {
-    status = {
-      jobId,
-      state: stages[i],
-      progress: (i + 1) / stages.length,
-      threadsFound: stages[i] === "done" ? Math.max(3, Math.round(file.size / 4000)) : undefined,
-    };
-    onProgress(status);
-    await new Promise((r) => setTimeout(r, 500));
+// GET /memory/audit
+export async function listAuditLog(): Promise<{ audit_log: AuditLogEntry[] }> {
+  const res = await fetch(`${BASE_URL}/memory/audit`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch audit log: ${res.statusText}`);
   }
-  return status;
+  return res.json();
+}
+
+// GET /ingest/status
+export async function getIngestStatus(): Promise<IngestStatus> {
+  const res = await fetch(`${BASE_URL}/ingest/status`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ingest status: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+// POST /ingest/upload
+export async function uploadIngestFile(file: File): Promise<{ ingested: number; threads: ThreadRecord[] }> {
+  const formData = new FormData();
+  formData.append("file", file);
+  const res = await fetch(`${BASE_URL}/ingest/upload`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || `Failed to upload file: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+// POST /memory/reset
+export async function resetMemory(): Promise<unknown> {
+  const res = await fetch(`${BASE_URL}/memory/reset`, {
+    method: "POST",
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to reset memory: ${res.statusText}`);
+  }
+  return res.json();
 }

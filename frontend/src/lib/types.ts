@@ -20,6 +20,17 @@ export interface ClusterMeta {
   description: string;
 }
 
+export interface ThreadRecord {
+  thread_id: string;
+  title: string;
+  created_at: string;
+  summary: string;
+  topic: string;
+  status: "active" | "forgotten" | "superseded";
+  data_id: string | null;
+  cached_text?: string;
+}
+
 export interface ThreadSummary {
   id: string;
   title: string;
@@ -40,12 +51,20 @@ export interface GraphNode {
   id: string;
   position: [number, number, number];
   clusterId: ClusterId;
+  label?: string;
+  topic?: string;
+  status?: "active" | "forgotten" | "superseded";
+  summary?: string;
+  created_at?: string;
+  dimmed?: boolean;
 }
 
 export interface GraphEdge {
   source: string;
   target: string;
   strength: number; // 0..1, drives edge opacity
+  relation?: string;
+  topic?: string;
 }
 
 export interface GraphResponse {
@@ -61,10 +80,9 @@ export interface QueryResult {
 }
 
 export interface IngestStatus {
-  jobId: string;
-  state: "queued" | "parsing" | "summarizing" | "tagging" | "done" | "error";
-  progress: number; // 0..1
-  threadsFound?: number;
+  status: "idle" | "processing" | "done";
+  processed: number;
+  total: number;
 }
 
 export interface MemifyResult {
@@ -77,3 +95,11 @@ export interface ForgetResult {
   removed: boolean;
   edgesRemoved: number;
 }
+
+export interface AuditLogEntry {
+  thread_id: string;
+  action: "remembered" | "forgotten" | "auto_forgotten" | "restored" | "memified";
+  reason: string;
+  timestamp: string;
+}
+

@@ -3,26 +3,75 @@
 import { useState } from "react";
 import { useSpaceStore } from "@/lib/store";
 import * as api from "@/lib/api";
-import type { IngestStatus } from "@/lib/types";
 
-export default function UploadModal() {
+
+interface UploadModalProps {
+  onUploadSuccess?: () => void;
+}
+
+export default function UploadModal({ onUploadSuccess }: UploadModalProps) {
   const open = useSpaceStore((s) => s.uploadModalOpen);
   const setOpen = useSpaceStore((s) => s.setUploadModalOpen);
-  const [status, setStatus] = useState<IngestStatus | null>(null);
+  const [status, setStatus] = useState<{ progress: number; state: string; threadsFound?: number } | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (!open) return null;
 
   async function handleFile(file: File) {
     setFileName(file.name);
     setStatus(null);
-    await api.runIngestPipeline(file, (s) => setStatus(s));
+    setError(null);
+    setUploading(true);
+
+    let pollInterval: ReturnType<typeof setInterval> | null = null;
+
+    // Start polling status progress concurrently
+    pollInterval = setInterval(async () => {
+      try {
+        const progressData = await api.getIngestStatus();
+        const progressFraction = progressData.total > 0 ? progressData.processed / progressData.total : 0;
+        setStatus({
+          progress: progressFraction,
+          state: progressData.status === "processing"
+            ? `Processing (${progressData.processed}/${progressData.total} threads)`
+            : progressData.status === "done" ? "Completing..." : "Initializing...",
+        });
+      } catch (err) {
+        console.warn("Failed to fetch progress status:", err);
+      }
+    }, 600);
+
+    try {
+      const result = await api.uploadIngestFile(file);
+      if (pollInterval) clearInterval(pollInterval);
+      
+      setStatus({
+        progress: 1.0,
+        state: "Done",
+        threadsFound: result.ingested,
+      });
+
+      if (onUploadSuccess) {
+        onUploadSuccess();
+      }
+    } catch (err: unknown) {
+      console.error(err);
+      if (pollInterval) clearInterval(pollInterval);
+      setError(err instanceof Error ? err.message : "Failed to ingest conversation export. Make sure your file is a valid Claude export zip or json, and the backend is running with a valid GROQ_API_KEY.");
+      setStatus(null);
+    } finally {
+      setUploading(false);
+    }
   }
 
   function close() {
     setOpen(false);
     setStatus(null);
     setFileName(null);
+    setError(null);
+    setUploading(false);
   }
 
   return (
@@ -33,26 +82,25 @@ export default function UploadModal() {
           <button
             onClick={close}
             aria-label="Close"
-            className="rounded-full p-1 text-strata-text-dim hover:text-strata-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-strata-ember"
+            className="rounded-full p-1 text-strata-text-dim hover:text-strata-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-strata-ember cursor-pointer"
           >
             ✕
           </button>
         </div>
 
-        <p className="mt-2 text-sm text-strata-text-dim">
-          Drop a ChatGPT or Claude export. This demo runs the same four-stage
-          pipeline the real backend will (upload → parse → summarize → tag),
-          but results aren&apos;t written back into the graph yet — that&apos;s
-          the wiring point for <code className="font-mono text-xs">lib/api.ts</code>.
+        <p className="mt-2 text-sm text-strata-text-dim leading-relaxed">
+          Drop a Claude <code className="font-mono text-xs">conversations.json</code> or export zip file.
+          The backend will parse, summarize, and remember each conversation thread synchronously using Cognee.
         </p>
 
-        <label className="mt-4 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-strata-line px-4 py-8 text-center hover:border-strata-glow">
+        <label className="mt-4 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-strata-line px-4 py-8 text-center hover:border-strata-glow transition-colors">
           <span className="font-mono text-xs uppercase tracking-wide text-strata-text-dim">
             {fileName ?? "Click to choose a file"}
           </span>
           <input
             type="file"
-            accept=".json,.html,.zip"
+            accept=".json,.zip"
+            disabled={uploading}
             className="hidden"
             onChange={(e) => {
               const file = e.target.files?.[0];
@@ -60,6 +108,12 @@ export default function UploadModal() {
             }}
           />
         </label>
+
+        {error && (
+          <div className="mt-4 rounded-xl border border-strata-ember/20 bg-strata-ember/5 p-4 text-xs text-strata-ember font-mono leading-relaxed">
+            <span className="font-bold">Ingestion Error:</span> {error}
+          </div>
+        )}
 
         {status && (
           <div className="mt-4">
@@ -69,10 +123,10 @@ export default function UploadModal() {
                 style={{ width: `${status.progress * 100}%` }}
               />
             </div>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-wide text-strata-text-dim">
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-wide text-strata-text-dim">
               {status.state}
-              {status.state === "done" && status.threadsFound
-                ? ` · ${status.threadsFound} threads found`
+              {status.state === "Done" && status.threadsFound !== undefined
+                ? ` · ${status.threadsFound} threads ingested`
                 : ""}
             </p>
           </div>

@@ -1,27 +1,62 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
+import { useState } from "react";
 import ContourField from "@/components/landing/ContourField";
 
 export default function LandingPage() {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <main className="relative h-dvh w-dvw overflow-hidden bg-strata-base">
-      {/* atmospheric backdrop standing in for a hero photograph — swap for
-          an <Image> here if/when a real photographic asset exists */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 30%, #16181d 0%, #0a0a0c 60%, #050506 100%)",
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(180deg, transparent 0%, rgba(191,233,255,0.04) 50%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      />
+      {/* Background Layer: Hero Photo or Fallback Gradient */}
+      {imgError ? (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 80% 60% at 50% 30%, #16181d 0%, #0a0a0c 60%, #050506 100%)",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 opacity-40"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, transparent 0%, rgba(191,233,255,0.04) 50%, transparent 100%)",
+            }}
+            aria-hidden="true"
+          />
+        </>
+      ) : (
+        <div className="absolute inset-0 select-none overflow-hidden" aria-hidden="true">
+          <Image
+            src="/bg.png"
+            alt="Strata background"
+            fill
+            priority
+            className="object-cover pointer-events-none"
+            onError={() => setImgError(true)}
+          />
+          {/* Scrim Overlay on top of the image to keep text legible */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 80% 60% at 50% 30%, rgba(22, 24, 29, 0.25) 0%, rgba(10, 10, 12, 0.75) 60%, rgba(5, 5, 6, 0.95) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-40"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, transparent 0%, rgba(191,233,255,0.04) 50%, transparent 100%)",
+            }}
+          />
+        </div>
+      )}
 
       <ContourField />
 

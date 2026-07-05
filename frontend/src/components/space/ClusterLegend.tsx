@@ -9,10 +9,10 @@ export default function ClusterLegend({ clusters }: { clusters: ClusterMeta[] })
   const allIds = clusters.map((c) => c.id);
 
   return (
-    <div className="pointer-events-auto flex flex-col gap-1 rounded-2xl border border-strata-line bg-strata-surface/80 p-3 backdrop-blur strata-scroll">
-      <span className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-strata-text-dim">
+    <div className="pointer-events-none flex flex-col gap-1.5 max-h-[45vh] overflow-y-auto strata-scroll p-1 animate-float-in">
+      <div className="glass-pill px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-strata-text-dim w-max pointer-events-auto select-none">
         Clusters
-      </span>
+      </div>
       {clusters.map((c) => {
         const active = !activeClusterIds || activeClusterIds.has(c.id);
         return (
@@ -20,15 +20,15 @@ export default function ClusterLegend({ clusters }: { clusters: ClusterMeta[] })
             key={c.id}
             onClick={() => toggleCluster(c.id, allIds)}
             title={c.description}
-            className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-strata-ember ${
-              active ? "opacity-100" : "opacity-35"
-            } hover:bg-strata-surface-raised`}
+            className={`glass-pill pointer-events-auto flex items-center gap-2 px-3 py-1.5 text-left text-xs transition-all duration-200 cursor-pointer ${
+              active ? "opacity-100 border-[#bfe9ff]/30 shadow-[0_0_10px_rgba(191,233,255,0.15)]" : "opacity-40"
+            }`}
           >
             <span
-              className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
-              style={{ backgroundColor: c.color, boxShadow: `0 0 8px ${c.color}` }}
+              className="h-2 w-2 flex-shrink-0 rounded-full"
+              style={{ backgroundColor: c.color, boxShadow: `0 0 6px ${c.color}` }}
             />
-            <span className="text-strata-text">{c.label}</span>
+            <span className="text-[10px] font-mono text-strata-text">{c.label}</span>
           </button>
         );
       })}
