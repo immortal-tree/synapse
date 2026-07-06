@@ -67,8 +67,7 @@ export default function GraphEdges({ nodes, edges, clusters }: GraphEdgesProps) 
         <lineBasicMaterial
           vertexColors
           transparent
-          opacity={0.12}
-          blending={THREE.AdditiveBlending}
+          opacity={0.35}
           toneMapped={false}
         />
       </lineSegments>
@@ -77,7 +76,6 @@ export default function GraphEdges({ nodes, edges, clusters }: GraphEdgesProps) 
           vertexColors
           transparent
           opacity={0.85}
-          blending={THREE.AdditiveBlending}
           toneMapped={false}
         />
       </lineSegments>

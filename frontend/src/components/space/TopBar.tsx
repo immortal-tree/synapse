@@ -20,7 +20,7 @@ export default function TopBar({ activeTab, setActiveTab }: TopBarProps) {
           href="/"
           className="font-display text-sm font-bold tracking-wider text-strata-text hover:text-strata-glow"
         >
-          STRATA
+          SYNAPSE
         </Link>
         <span className="h-1.5 w-1.5 rounded-full bg-strata-glow animate-pulse" />
       </div>
@@ -38,7 +38,7 @@ export default function TopBar({ activeTab, setActiveTab }: TopBarProps) {
             onClick={() => setActiveTab(tab.id)}
             className={`rounded-full px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-wider transition-all duration-200 cursor-pointer ${
               activeTab === tab.id
-                ? "bg-strata-ember text-strata-base font-semibold shadow-[0_0_10px_rgba(56,189,248,0.3)] border border-strata-ember/20"
+                ? "bg-strata-ember text-strata-base font-semibold shadow-[0_0_10px_rgba(125,161,191,0.3)] border border-strata-ember/20"
                 : "text-strata-text-dim hover:text-strata-text hover:bg-strata-surface/40"
             }`}
           >

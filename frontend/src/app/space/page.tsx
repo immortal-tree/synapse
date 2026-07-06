@@ -33,7 +33,7 @@ export default function SpacePage() {
   }, []);
 
   return (
-    <main className="relative flex h-dvh w-dvw flex-col overflow-hidden bg-strata-base" style={{ "--strata-ember": "#38bdf8" } as React.CSSProperties}>
+    <main className="relative flex h-dvh w-dvw flex-col overflow-hidden bg-[#e8edf0]" style={{ "--strata-ember": "#7da1bf" } as React.CSSProperties}>
       <div className="z-30 w-full flex-shrink-0">
         <TopBar activeTab={activeTab} setActiveTab={setActiveTab} />
       </div>
@@ -48,19 +48,19 @@ export default function SpacePage() {
 
         {/* Backdrop blur overlay for non-graph tabs */}
         {activeTab !== "graph" && (
-          <div className="absolute inset-0 z-10 bg-[#0a0a0c]/65 backdrop-blur-[6px] transition-all duration-300 pointer-events-none" />
+          <div className="absolute inset-0 z-10 bg-[#e8edf0]/65 backdrop-blur-[6px] transition-all duration-300 pointer-events-none" />
         )}
 
         {/* Tab views floating on top */}
         {activeTab === "graph" && (
           <>
             {error && (
-              <div className="absolute inset-0 z-20 flex items-center justify-center p-4 text-center font-mono text-xs uppercase tracking-wide text-strata-ember bg-strata-base/80">
+              <div className="absolute inset-0 z-20 flex items-center justify-center p-4 text-center font-mono text-xs uppercase tracking-wide text-strata-ember bg-[#e8edf0]/80">
                 {error}
               </div>
             )}
             {!graph && !error && (
-              <div className="absolute inset-0 z-20 flex items-center justify-center font-mono text-xs uppercase tracking-[0.2em] text-strata-text-dim bg-strata-base">
+              <div className="absolute inset-0 z-20 flex items-center justify-center font-mono text-xs uppercase tracking-[0.2em] text-strata-text-dim bg-[#e8edf0]">
                 Loading memory graph…
               </div>
             )}

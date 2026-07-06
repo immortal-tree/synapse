@@ -1,4 +1,264 @@
 {
-  "threads": {},
-  "audit_log": []
+  "threads": {
+    "conv-001": {
+      "thread_id": "conv-001",
+      "title": "DBMS Normalization",
+      "created_at": "2026-06-02T10:00:00Z",
+      "summary": "The conversation was about DBMS normalization, specifically BCNF, with a request for explanations, examples, practice questions, and common interview mistakes. The assistant provided a detailed response to the user's queries.",
+      "topic": "DBMS Normalization",
+      "status": "active",
+      "data_id": "10de15a1-416f-5a12-934e-2aff3d1018fa",
+      "cached_text": "Conversation: DBMS Normalization\nStarted: 2026-06-02T10:00:00Z\n\nUser: Can you explain BCNF with an example?\nAssistant: Consider functional dependencies...\nUser: Can you also give me practice questions and common interview mistakes?\nAssistant: Absolutely. I'll include conceptual questions, coding exercises, and typical pitfalls."
+    },
+    "conv-002": {
+      "thread_id": "conv-002",
+      "title": "OS Scheduling",
+      "created_at": "2026-06-03T10:00:00Z",
+      "summary": "The conversation discussed the benefits of round robin scheduling for interactive systems and requested practice questions and common interview mistakes for OS scheduling topics.",
+      "topic": "OS Scheduling",
+      "status": "active",
+      "data_id": "10de15a1-416f-5a12-934e-2aff3d1018fa",
+      "cached_text": "Conversation: OS Scheduling\nStarted: 2026-06-03T10:00:00Z\n\nUser: Why is round robin better for interactive systems?\nAssistant: Because it improves response time...\nUser: Can you also give me practice questions and common interview mistakes?\nAssistant: Absolutely. I'll include conceptual questions, coding exercises, and typical pitfalls."
+    },
+    "conv-003": {
+      "thread_id": "conv-003",
+      "title": "Compiler Design",
+      "created_at": "2026-06-04T10:00:00Z",
+      "summary": "The conversation is about computing FIRST and FOLLOW sets in compiler design, with the assistant offering to provide step-by-step derivation, practice questions, and common interview mistakes.",
+      "topic": "Compiler Design",
+      "status": "active",
+      "data_id": "10de15a1-416f-5a12-934e-2aff3d1018fa",
+      "cached_text": "Conversation: Compiler Design\nStarted: 2026-06-04T10:00:00Z\n\nUser: Help me compute FIRST and FOLLOW sets.\nAssistant: Let's derive them step by step.\nUser: Can you also give me practice questions and common interview mistakes?\nAssistant: Absolutely. I'll include conceptual questions, coding exercises, and typical pitfalls."
+    },
+    "conv-004": {
+      "thread_id": "conv-004",
+      "title": "CN Sliding Window",
+      "created_at": "2026-06-05T10:00:00Z",
+      "summary": "The conversation was about the difference between Go-Back-N and Selective Repeat protocols, and the user requested practice questions and common interview mistakes for the topic. The assistant agreed to provide them.",
+      "topic": "CN Sliding Window",
+      "status": "active",
+      "data_id": "10de15a1-416f-5a12-934e-2aff3d1018fa",
+      "cached_text": "Conversation: CN Sliding Window\nStarted: 2026-06-05T10:00:00Z\n\nUser: Difference between Go-Back-N and Selective Repeat?\nAssistant: Selective Repeat retransmits only lost frames.\nUser: Can you also give me practice questions and common interview mistakes?\nAssistant: Absolutely. I'll include conceptual questions, coding exercises, and typical pitfalls."
+    },
+    "conv-005": {
+      "thread_id": "conv-005",
+      "title": "Binary Lifting",
+      "created_at": "2026-06-06T10:00:00Z",
+      "summary": "The conversation was about understanding LCA preprocessing and the assistant offered to provide practice questions and common interview mistakes, building up tables to help with the concept.",
+      "topic": "Binary Lifting",
+      "status": "active",
+      "data_id": "10de15a1-416f-5a12-934e-2aff3d1018fa",
+      "cached_text": "Conversation: Binary Lifting\nStarted: 2026-06-06T10:00:00Z\n\nUser: I don't understand LCA preprocessing.\nAssistant: We'll build up[k][v] tables.\nUser: Can you also give me practice questions and common interview mistakes?\nAssistant: Absolutely. I'll include conceptual questions, coding exercises, and typical pitfalls."
+    },
+    "conv-006": {
+      "thread_id": "conv-006",
+      "title": "Backend Project",
+      "created_at": "2026-06-07T10:00:00Z",
+      "summary": "The conversation is about building a URL shortener in FastAPI and discussing practice questions and common interview mistakes for the project.",
+      "topic": "Backend Project",
+      "status": "active",
+      "data_id": "10de15a1-416f-5a12-934e-2aff3d1018fa",
+      "cached_text": "Conversation: Backend Project\nStarted: 2026-06-07T10:00:00Z\n\nUser: I want to build a URL shortener in FastAPI.\nAssistant: Great project using Redis and PostgreSQL.\nUser: Can you also give me practice questions and common interview mistakes?\nAssistant: Absolutely. I'll include conceptual questions, coding exercises, and typical pitfalls."
+    }
+  },
+  "audit_log": [
+    {
+      "thread_id": "conv-001",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:32:47.305597Z"
+    },
+    {
+      "thread_id": "conv-002",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:32:49.096914Z"
+    },
+    {
+      "thread_id": "conv-003",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:32:50.841774Z"
+    },
+    {
+      "thread_id": "conv-004",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:32:52.640020Z"
+    },
+    {
+      "thread_id": "conv-005",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:32:54.472102Z"
+    },
+    {
+      "thread_id": "conv-006",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:32:56.374345Z"
+    },
+    {
+      "thread_id": "conv-003",
+      "action": "forgotten",
+      "reason": "manual \u2014 user-initiated",
+      "timestamp": "2026-07-05T17:40:09.039764Z"
+    },
+    {
+      "thread_id": "conv-004",
+      "action": "forgotten",
+      "reason": "manual \u2014 user-initiated",
+      "timestamp": "2026-07-05T17:40:21.555525Z"
+    },
+    {
+      "thread_id": "conv-001",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:44:45.850877Z"
+    },
+    {
+      "thread_id": "conv-002",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:44:47.674035Z"
+    },
+    {
+      "thread_id": "conv-003",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:44:49.525508Z"
+    },
+    {
+      "thread_id": "conv-004",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:44:51.416219Z"
+    },
+    {
+      "thread_id": "conv-005",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:44:53.387151Z"
+    },
+    {
+      "thread_id": "conv-006",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-05T17:44:55.303835Z"
+    },
+    {
+      "thread_id": "conv-001",
+      "action": "forgotten",
+      "reason": "manual \u2014 user-initiated",
+      "timestamp": "2026-07-05T17:58:51.813587Z"
+    },
+    {
+      "thread_id": "conv-001",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T22:48:25.571113Z"
+    },
+    {
+      "thread_id": "conv-002",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T22:48:28.240301Z"
+    },
+    {
+      "thread_id": "conv-003",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T22:48:31.301882Z"
+    },
+    {
+      "thread_id": "conv-004",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T22:48:33.867186Z"
+    },
+    {
+      "thread_id": "conv-005",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T22:48:36.762681Z"
+    },
+    {
+      "thread_id": "conv-006",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T22:48:39.343099Z"
+    },
+    {
+      "thread_id": "conv-001",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:28:11.133836Z"
+    },
+    {
+      "thread_id": "conv-002",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:28:13.470351Z"
+    },
+    {
+      "thread_id": "conv-003",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:28:15.751860Z"
+    },
+    {
+      "thread_id": "conv-004",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:28:18.008883Z"
+    },
+    {
+      "thread_id": "conv-005",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:28:20.203684Z"
+    },
+    {
+      "thread_id": "conv-006",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:28:22.489931Z"
+    },
+    {
+      "thread_id": "conv-001",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:32:50.309623Z"
+    },
+    {
+      "thread_id": "conv-002",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:32:52.032726Z"
+    },
+    {
+      "thread_id": "conv-003",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:32:53.496576Z"
+    },
+    {
+      "thread_id": "conv-004",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:32:55.048458Z"
+    },
+    {
+      "thread_id": "conv-005",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:32:56.662204Z"
+    },
+    {
+      "thread_id": "conv-006",
+      "action": "remembered",
+      "reason": "ingested from upload",
+      "timestamp": "2026-07-06T23:32:58.164200Z"
+    }
+  ]
 }

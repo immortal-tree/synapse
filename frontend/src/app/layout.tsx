@@ -21,9 +21,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Strata — a memory space for your conversations",
+  title: "Synapse — a memory space for your conversations",
   description:
-    "Strata ingests exported chat history and turns it into a navigable, semantic memory space.",
+    "Synapse ingests exported chat history and turns it into a navigable, semantic memory space.",
 };
 
 export default function RootLayout({

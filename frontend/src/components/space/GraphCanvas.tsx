@@ -54,8 +54,8 @@ export default function GraphCanvas({ graph }: { graph: GraphResponse }) {
       gl={{ antialias: true, powerPreference: "high-performance" }}
       onPointerMissed={() => setSelected(null)}
     >
-      <color attach="background" args={["#0a0a0c"]} />
-      <fog attach="fog" args={["#0a0a0c", 20, 65]} />
+      <color attach="background" args={["#e8edf0"]} />
+      <fog attach="fog" args={["#e8edf0", 20, 65]} />
 
       <MemoryPoints nodes={graph.nodes} clusters={graph.clusters} />
       <GraphEdges nodes={graph.nodes} edges={graph.edges} clusters={graph.clusters} />

@@ -62,7 +62,7 @@ const TOPIC_COLORS = [
   "#A5F3FC",
   "#F472B6",
   "#FB7185",
-  "#38BDF8"
+  "#7DA1BF"
 ];
 
 interface RawBackendNode {
