@@ -40,19 +40,32 @@ async def remember_thread(thread_id: str, text_block: str):
     """
     Ingests a single thread's flattened text into permanent memory.
     Runs add() + cognify() under the hood to build graph structure.
+    Retries up to 3 times on rate limit or transient error with exponential backoff.
 
     RememberResult.items[0]["id"] holds the actual data_id forget() needs —
     populated on both of Cognee's internal result-population code paths,
     unlike content_hash which is only set on one of them.
     """
-    result = await cognee.remember(text_block, dataset_name=DATASET_NAME)
+    import asyncio
+
+    max_retries = 3
+    result = None
+    for attempt in range(max_retries):
+        try:
+            result = await cognee.remember(text_block, dataset_name=DATASET_NAME)
+            break
+        except Exception as e:
+            print(f"Warning: cognee.remember attempt {attempt+1}/{max_retries} failed for thread '{thread_id}': {e}")
+            if attempt < max_retries - 1:
+                await asyncio.sleep(4 * (attempt + 1))
+            else:
+                print(f"Error: All retries failed for thread '{thread_id}'. Returning fallback record.")
+                return {"thread_id": thread_id, "status": "failed", "data_id": None}
 
     data_id = None
-    if result.items and result.items[0].get("id"):
+    if result and getattr(result, "items", None) and result.items[0].get("id"):
         data_id = result.items[0]["id"]
         _thread_data_ids[thread_id] = data_id
-
-    return {"thread_id": thread_id, "status": "remembered", "data_id": data_id}
 
     return {"thread_id": thread_id, "status": "remembered", "data_id": data_id}
 

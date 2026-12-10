@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "groq/compound")
 
 # Cognee reads these for its internal enrichment calls. Cognee's LLMProvider
 # enum doesn't have a native "groq" option (only openai/ollama/anthropic/
@@ -12,7 +12,7 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 # OpenAI-compatible, so we use "custom" + point llm_endpoint at Groq directly.
 COGNEE_LLM_API_KEY = os.getenv("LLM_API_KEY", GROQ_API_KEY)
 COGNEE_LLM_PROVIDER = os.getenv("LLM_PROVIDER", "custom")
-COGNEE_LLM_MODEL = os.getenv("LLM_MODEL", "openai/llama-3.3-70b-versatile")
+COGNEE_LLM_MODEL = os.getenv("LLM_MODEL", "openai/groq/compound")
 COGNEE_LLM_ENDPOINT = os.getenv("LLM_ENDPOINT", "https://api.groq.com/openai/v1")
 
 # Groq has no embeddings API, so embeddings run locally via fastembed —

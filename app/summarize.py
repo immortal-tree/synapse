@@ -30,35 +30,34 @@ Do not include any preamble, explanation, or markdown formatting — JSON only."
 def summarize_thread(text_block: str) -> dict:
     """
     Calls Groq to produce a structured summary for one thread.
-    Falls back to a naive summary if no Groq key is configured yet,
-    so the rest of the pipeline can still be tested without it.
+    Falls back to a naive summary if no Groq key is configured yet or on API error.
     """
     if _client is None:
         return _fallback_summary(text_block)
 
-    response = _client.chat.completions.create(
-        model=GROQ_MODEL,
-        messages=[
-            {"role": "system", "content": SUMMARY_SYSTEM_PROMPT},
-            {"role": "user", "content": text_block},
-        ],
-        temperature=0.2,
-        max_tokens=200,
-    )
-
-    raw = response.choices[0].message.content.strip()
-    raw = raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-
     try:
-        parsed = json.loads(raw)
-    except json.JSONDecodeError:
-        return _fallback_summary(text_block, raw_response=raw)
+        response = _client.chat.completions.create(
+            model=GROQ_MODEL,
+            messages=[
+                {"role": "system", "content": SUMMARY_SYSTEM_PROMPT},
+                {"role": "user", "content": text_block},
+            ],
+            temperature=0.2,
+            max_tokens=200,
+        )
 
-    return {
-        "summary": parsed.get("summary", ""),
-        "topic": parsed.get("topic", "General"),
-        "status": parsed.get("status", "active"),
-    }
+        raw = response.choices[0].message.content.strip()
+        raw = raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+
+        parsed = json.loads(raw)
+        return {
+            "summary": parsed.get("summary", ""),
+            "topic": parsed.get("topic", "General"),
+            "status": parsed.get("status", "active"),
+        }
+    except Exception as e:
+        print(f"Warning: summarize_thread encountered error ({e}), using fallback summary.")
+        return _fallback_summary(text_block)
 
 
 def _fallback_summary(text_block: str, raw_response: str | None = None) -> dict:

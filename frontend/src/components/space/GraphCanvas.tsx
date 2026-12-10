@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import React, { Component, ReactNode, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
@@ -9,6 +9,36 @@ import type { GraphResponse } from "@/lib/types";
 import { useSpaceStore } from "@/lib/store";
 import MemoryPoints from "./MemoryPoints";
 import GraphEdges from "./GraphEdges";
+
+interface ErrorBoundaryProps {
+  children: ReactNode;
+}
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class WebGLErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error) {
+    console.warn("WebGL Canvas failed to initialize:", error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex h-full w-full items-center justify-center bg-[#e8edf0] font-mono text-xs text-strata-text-dim">
+          3D WebGL visualization unavailable.
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function CameraRig({ graph }: { graph: GraphResponse }) {
   const controlsRef = useRef<import("three-stdlib").OrbitControls>(null);
@@ -49,22 +79,24 @@ export default function GraphCanvas({ graph }: { graph: GraphResponse }) {
   const setSelected = useSpaceStore((s) => s.setSelected);
 
   return (
-    <Canvas
-      camera={{ position: [0, 8, 30], fov: 50, near: 0.1, far: 200 }}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
-      onPointerMissed={() => setSelected(null)}
-    >
-      <color attach="background" args={["#e8edf0"]} />
-      <fog attach="fog" args={["#e8edf0", 20, 65]} />
+    <WebGLErrorBoundary>
+      <Canvas
+        camera={{ position: [0, 8, 30], fov: 50, near: 0.1, far: 200 }}
+        gl={{ antialias: true, powerPreference: "high-performance" }}
+        onPointerMissed={() => setSelected(null)}
+      >
+        <color attach="background" args={["#e8edf0"]} />
+        <fog attach="fog" args={["#e8edf0", 20, 65]} />
 
-      <MemoryPoints nodes={graph.nodes} clusters={graph.clusters} />
-      <GraphEdges nodes={graph.nodes} edges={graph.edges} clusters={graph.clusters} />
+        <MemoryPoints nodes={graph.nodes} clusters={graph.clusters} />
+        <GraphEdges nodes={graph.nodes} edges={graph.edges} clusters={graph.clusters} />
 
-      <CameraRig graph={graph} />
+        <CameraRig graph={graph} />
 
-      <EffectComposer>
-        <Bloom intensity={0.55} luminanceThreshold={0.15} luminanceSmoothing={0.4} mipmapBlur />
-      </EffectComposer>
-    </Canvas>
+        <EffectComposer>
+          <Bloom intensity={0.55} luminanceThreshold={0.15} luminanceSmoothing={0.4} mipmapBlur />
+        </EffectComposer>
+      </Canvas>
+    </WebGLErrorBoundary>
   );
 }
