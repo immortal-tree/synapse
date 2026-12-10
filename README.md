@@ -4,8 +4,6 @@
 
 Synapse transforms raw conversational exports into a living, queryable semantic memory space. Rather than accumulating stale context indefinitely, Synapse extracts canonical topics, maps multi-turn threads into a 3D knowledge topology, and autonomously prunes superseded memories when newer decisions invalidate prior plans.
 
-![Synapse Homepage](docs/homepage.png)
-
 ---
 
 ## Executive Overview
@@ -24,7 +22,7 @@ Modern LLM interfaces treat conversations as isolated, append-only logs. Over hu
 ```mermaid
 flowchart TB
     subgraph Clients["Client & Agent Interfaces"]
-        UI["Next.js 16 Frontend (/ and /space)<br/>React 19, Three.js / R3F, Zustand"]
+        UI["Next.js 16 Frontend (/space)<br/>React 19, Three.js / R3F, Zustand"]
         MCPClient["External MCP Clients<br/>(Claude Code / Claude Desktop)"]
     end
 
@@ -105,7 +103,6 @@ cognee.remember() ──► Persist entities, chunks, and data_id
 - **MCP Integration (`app/mcp_server.py`):** Exposes a stdio MCP server (`cortex-memory`) with `search` and `fetch` tools, allowing external AI agents to query memory and retrieve compact thread summaries without polluting their context window with raw transcripts.
 
 ### Frontend & 3D Visualization (`frontend/`)
-- **Interactive Landing Surface (`/`):** Full-viewport landing interface (`MeshLoupeHero`) with optical canvas interaction and fallback gradient rendering.
 - **3D Memory Topology (`/space`):** Real-time WebGL graph rendered with React Three Fiber (`GraphCanvas`, `MemoryPoints`, `GraphEdges`) featuring topic-based clustering, visual dimming for forgotten/superseded nodes, smooth camera targeting (`CameraRig`), post-processing bloom (`EffectComposer` + `Bloom`), and a `WebGLErrorBoundary` fallback.
 - **Operational Workspace Tabs:**
   - **Graph:** Spatial cluster exploration with an interactive `ClusterLegend` and slide-over `ThreadPanel` for inspecting summaries, transcripts, and performing per-thread forget/restore actions.
@@ -162,14 +159,12 @@ synapse/
 │   ├── parser.py           # Claude-style .zip/.json export parser
 │   └── summarize.py        # Groq structured summarizer with deterministic fallback
 ├── data/                   # Synthetic exports and persisted threads_registry.json
-├── docs/
-│   └── homepage.png        # Landing page visual asset
 ├── frontend/
 │   ├── next.config.ts      # /api/* rewrite proxy to http://localhost:8000
 │   ├── package.json        # Next.js 16 + React 19 + R3F dependencies
 │   └── src/
-│       ├── app/            # App Router pages (/ and /space)
-│       ├── components/     # 3D GraphCanvas, landing MeshLoupeHero, and space UI panels
+│       ├── app/            # Next.js App Router pages
+│       ├── components/     # 3D GraphCanvas and space UI panels
 │       └── lib/            # API client, Zustand store, TypeScript types, mock data
 ├── pyproject.toml          # Python dependencies and project metadata
 └── uv.lock                 # Locked Python environment
